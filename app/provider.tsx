@@ -1,7 +1,6 @@
 "use client"
 import { useUser } from '@clerk/nextjs'
 import React, { ReactNode, useEffect } from 'react'
-import { checkUser } from './action/user';
 
 const Provider = ({children} : {children: ReactNode}) => {
   const { user } = useUser();
@@ -12,15 +11,35 @@ const Provider = ({children} : {children: ReactNode}) => {
     }
   }, [user]);
 
-  const isNewUser = async() => {
+  const isNewUser = async () => {
     const email = user?.primaryEmailAddress?.emailAddress;
     if (email) {
-      const result = await checkUser(email);
-      console.log(result);
+      try {
+        const response = await fetch('/api/check-user', {
+          method: 'POST',
+          headers: { 
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({ 
+            email, 
+            name: user?.fullName || "Aan la garan", 
+            imageUrl: user?.imageUrl || "" 
+          }),
+        });
+        
+        const result = await response.json();
+        console.log('User check result:', result);
+        
+        if (!result.success) {
+          console.error('Failed to check/create user:', result.error);
+        }
+      } catch (error) {
+        console.error('Error checking user:', error);
+      }
     }
   }
 
-  return <div>{children}</div>
+  return <>{children}</>
 }
 
 export default Provider

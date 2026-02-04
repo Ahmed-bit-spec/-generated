@@ -1,6 +1,6 @@
 {
   "compilerOptions": {
-    "target": "ES2017",
+    "target": "ES2018",
     "lib": ["dom", "dom.iterable", "esnext"],
     "allowJs": true,
     "skipLibCheck": true,
@@ -29,6 +29,6 @@
     ".next/types/**/*.ts",
     ".next/dev/types/**/*.ts",
     "**/*.mts"
-, "app/provider.tsx", "app/page.tsx", "app/layout.tsx", "config/schema.ts", "config/db.ts"  ],
+, "app/provider.tsx", "app/page.tsx", "app/layout.tsx", "config/schema.ts", "config/db.ts", "app/api/get-video-script/route.js", "app/_context/UserDetailContext.tsx", "app/dashboard/layout.jsx", "app/dashboard/create-new/page.tsx", "app/dashboard/page.tsx"  ],
   "exclude": ["node_modules"]
 }
